@@ -85,9 +85,7 @@ fi
 git add -A
 if ! git diff --cached --quiet; then
     git commit -q -m "NeonVeil $VERSION" \
-        -m "Encrypted DNS (DoH/DoT/DoQ), DPI bypass and local proxy for macOS." \
-        -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_019nmw8VoUjkbSN6Dtd87TaV"
+        -m "Encrypted DNS (DoH/DoT/DoQ), DPI bypass and local proxy for macOS."
     echo "› Committed NeonVeil $VERSION"
 fi
 
