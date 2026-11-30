@@ -10,7 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇︎ Tải bản mới nhất (.dmg)</b></a>
+  <a href="https://github.com/azxje1506/neonveil/actions/workflows/ci.yml"><img alt="ci" src="https://img.shields.io/github/actions/workflow/status/azxje1506/neonveil/ci.yml?branch=main&label=ci&logo=github"></a>
+  <a href="https://github.com/azxje1506/neonveil/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/azxje1506/neonveil?label=release&color=orange"></a>
+  <a href="https://github.com/azxje1506/neonveil/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/azxje1506/neonveil/total?label=downloads&color=brightgreen"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-blue"></a>
+  <img alt="platform" src="https://img.shields.io/badge/platform-macOS%2013%2B%20%7C%20Apple%20Silicon%20%26%20Intel-blue">
+</p>
+
+<p align="center">
+  <a href="https://github.com/azxje1506/neonveil/releases/latest"><b>⬇︎ Tải bản mới nhất (.dmg)</b></a>
 </p>
 
 ---
@@ -37,7 +45,7 @@
 
 **Yêu cầu:** macOS 13 Ventura trở lên (Apple Silicon hoặc Intel).
 
-1. Tải `NeonVeil-x.y.z.dmg` ở mục [**Releases**](../../releases/latest).
+1. Tải `NeonVeil-x.y.z.dmg` ở mục [**Releases**](https://github.com/azxje1506/neonveil/releases/latest).
 2. Mở file DMG, **kéo NeonVeil vào Applications**.
 3. Lần đầu mở: app chưa được Apple notarize nên macOS sẽ chặn. **Chuột phải vào NeonVeil → Open → Open**.
    (macOS 15+: *System Settings → Privacy & Security → Open Anyway*, hoặc chạy `xattr -dr com.apple.quarantine /Applications/NeonVeil.app`.)
@@ -136,7 +144,7 @@ Vào **Cài đặt → Gỡ cài đặt…**. App sẽ khôi phục DNS và prox
 Cần Xcode 15+ hoặc Command Line Tools có Swift 5.9+.
 
 ```bash
-git clone <repo-url> neonveil && cd neonveil
+git clone https://github.com/azxje1506/neonveil.git neonveil && cd neonveil
 bash scripts/build-app.sh                 # → build/NeonVeil.app
 INSTALL=1 bash scripts/build-app.sh       # + chép vào /Applications
 DMG=1 bash scripts/build-app.sh           # + tạo build/NeonVeil-x.y.z.dmg

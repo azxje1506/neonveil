@@ -40,6 +40,44 @@ if [ ! -f "$DMG_PATH" ]; then
     DMG=1 bash scripts/build-app.sh
 fi
 
+# --- CI workflow (powers the "ci passing" badge) --------------------------------
+if [ ! -f .github/workflows/ci.yml ]; then
+    mkdir -p .github/workflows
+    cat > .github/workflows/ci.yml <<'YAML'
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift version
+        run: swift --version
+      - name: Build (release)
+        run: swift build -c release
+      - name: Test
+        run: swift test
+      - name: Package app + dmg
+        run: DMG=1 bash scripts/build-app.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NeonVeil-dmg
+          path: build/*.dmg
+YAML
+    echo "› Added GitHub Actions workflow .github/workflows/ci.yml"
+fi
+
+# --- README badges: fill in owner/repo ----------------------------------------
+if grep -q "__REPO__" README.md; then
+    sed -i '' "s#__REPO__#$OWNER/$REPO#g" README.md
+    echo "› README badges → $OWNER/$REPO"
+fi
+
 # --- git ---------------------------------------------------------------------
 if [ ! -d .git ]; then
     git init -b main >/dev/null
